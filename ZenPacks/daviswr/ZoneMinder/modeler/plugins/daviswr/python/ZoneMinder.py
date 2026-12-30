@@ -249,7 +249,7 @@ class ZoneMinder(PythonPlugin):
                     monitor_id
                     )
                 continue
-            elif ignore_names and re.search(ignore_names, monitor_name):
+            if ignore_names and re.search(ignore_names, monitor_name):
                 log.info(
                     '%s: Skipping %s in zZoneMinderIgnoreMonitorName',
                     device.id,
@@ -453,14 +453,14 @@ class ZoneMinder(PythonPlugin):
                     store_id
                     )
                 continue
-            elif ignore_names and re.search(ignore_names, store_name):
+            if ignore_names and re.search(ignore_names, store_name):
                 log.info(
                     '%s: Skipping %s in zZoneMinderIgnoreStorageName',
                     device.id,
                     monitor_name
                     )
                 continue
-            elif ignore_paths and re.search(ignore_paths, store_path):
+            if ignore_paths and re.search(ignore_paths, store_path):
                 log.info(
                     '%s: Skipping %s in zZoneMinderIgnoreStoragePath',
                     device.id,
