@@ -1,6 +1,7 @@
 # Change Log
 
 ## [Unreleased]
+ * Skips deleted monitors
 
 ## [0.9.4] - 2023-11-22
 

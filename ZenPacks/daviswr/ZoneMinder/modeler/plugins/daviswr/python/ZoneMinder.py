@@ -235,6 +235,13 @@ class ZoneMinder(PythonPlugin):
             monitor['id'] = self.prepId('zmMonitor{0}'.format(monitor_id))
             monitor['title'] = monitor_name
 
+            if monitor.get('Deleted', False):
+                log.info(
+                    '%s: Skipping deleted monitor %s',
+                    device.id,
+                    monitor_name
+                    )
+                continue
             if ignore_ids and monitor_id in ignore_ids:
                 log.info(
                     '%s: Skipping monitor %s in zZoneMinderIgnoreMonitorId',
