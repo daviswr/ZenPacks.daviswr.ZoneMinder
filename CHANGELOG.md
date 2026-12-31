@@ -3,6 +3,7 @@
 ## [Unreleased]
 ### Fixed
  * Skips deleted monitors
+ * Better encoding for URL generation
 
 ## [0.9.4] - 2023-11-22
 
