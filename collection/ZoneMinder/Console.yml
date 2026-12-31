@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: https://{{server}}/zm/index.php?view
+  url: https://{{server}}/zm/index.php?view=console
   params:
     - name: view
-      value: ""
+      value: console
       type: query
   auth: inherit
 
