@@ -5,6 +5,7 @@ LOG = logging.getLogger('zen.ZoneMinder')
 
 import json
 import re
+from urllib import urlencode
 
 from twisted.internet.defer import inlineCallbacks, returnValue
 from twisted.web.client import getPage
@@ -81,8 +82,12 @@ class Storage(PythonDataSourcePlugin):
                     )
 
             api_url = '{0}api/'.format(base_url)
-            login_url = '{0}host/login.json?user={1}'.format(api_url, username)
-            login_url += '&pass={0}&stateful=1'.format(password)
+            login_params = urlencode({
+                'user': username,
+                'pass': password,
+                'stateful': 1,
+                })
+            login_url = '{0}host/login.json?{1}'.format(api_url, login_params)
 
             cookies = dict()
             try:
