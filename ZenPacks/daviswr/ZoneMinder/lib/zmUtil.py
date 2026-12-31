@@ -3,7 +3,7 @@
 import re
 from urllib import quote
 
-url_regex = r'^https?:\/\/\S+:?\d*\/?\S*\/$'
+URL_REGEX = r'^https?:\/\/\S+:?\d*\/?\S*\/$'
 
 
 def dissect_versions(versions):
@@ -43,7 +43,7 @@ def generate_zm_url(hostname=None,
                     url=None):
     """ Returns ZoneMinder base URL from given parameters """
     # If valid custom URL not provided, assemble one
-    if hostname and (not url or not re.match(url_regex, url)):
+    if hostname and (not url or not re.match(URL_REGEX, url)):
         if '.' not in hostname:
             hostname = hostname.replace('_', '.')
         port_str = ':' + str(port) if port else ''
@@ -64,22 +64,19 @@ def generate_zm_url(hostname=None,
 
 def scrape_console_bandwidth(html):
     """ Scrapes total capture bandwidth from Console page HTML """
-    bandwidth_regex = r'<td class="colFunction">(\S+)B\/s'
-    match = re.search(bandwidth_regex, html)
+    bw_units = {
+        'K': 1000,
+        'M': 1000**2,
+        'G': 1000**3,
+        'T': 1000**4,
+        }
+    bw_regex = r'<td class="colFunction">(\S+)B\/s'
+    match = re.search(bw_regex, html)
     if match:
         bandwidth_str = match.groups()[0].upper()
         if bandwidth_str[-1] not in '0123456789':
-            unit_multi = {
-                'K': 1000,
-                'M': 1000**2,
-                'G': 1000**3,
-                'T': 1000**4,
-                }
             bandwidth = float(bandwidth_str[:-1])
-            bandwidth = bandwidth * unit_multi.get(
-                bandwidth_str[-1],
-                1
-                )
+            bandwidth = bandwidth * bw_units.get(bandwidth_str[-1], 1)
         else:
             bandwidth = float(bandwidth_str)
     else:
@@ -114,6 +111,7 @@ def scrape_console_db(html):
 
 def scrape_console_monitor(html, monitor_id):
     """ Scrapes monitor connectivity status from Console page HTML """
+    watch_offset = 0
     online_regex = r'<td class="colSource">.*<span class="(\w+)Text">'
     online_map = {
         'error': 0,
@@ -124,7 +122,6 @@ def scrape_console_monitor(html, monitor_id):
     # Late 1.36
     if '<a class="functionLnk ' in html:
         watch_prefix = 'functionLnk-'
-        watch_offset = 0
         online_regex = r'<a class="functionLnk (\w+)Text"'
     # Early 1.36
     elif 'functionLnk-' in html:
@@ -133,7 +130,6 @@ def scrape_console_monitor(html, monitor_id):
     # 1.34
     elif 'zmMonitor' in html:
         watch_prefix = 'zmMonitor'
-        watch_offset = 0
         online_regex = r'zmMonitor.*<span class="(\w+)Text">'
     # 1.32 - has to be last
     elif 'monitor_id-' in html:
@@ -147,9 +143,9 @@ def scrape_console_monitor(html, monitor_id):
     if watch_prefix and watch_id in html:
         watch_index = -1
         console = html.splitlines()
-        for ii in range(0, len(console) - 1):
-            if watch_id in console[ii]:
-                watch_index = ii
+        for idx in range(0, len(console) - 1):
+            if watch_id in console[idx]:
+                watch_index = idx
                 break
         if watch_index > -1:
             online_line = console[watch_index + watch_offset]
@@ -172,8 +168,7 @@ def scrape_console_shm(html):
 
 def scrape_console_volumes(html):
     """ Scrapes storage volume information from HTML """
-
-    multiplier = {
+    store_units = {
         'B': 1,
         'KB': 1024,
         'MB': 1024**2,
@@ -199,9 +194,9 @@ def scrape_console_volumes(html):
         # ('3.37', 'TB', '3.58', 'TB', '2.6', 'TB', 'Default', '94')
         store_name = store_match[6]
         store = {
-            'used': float(store_match[0]) * multiplier.get(store_match[1]),
-            'total': float(store_match[2]) * multiplier.get(store_match[3]),
-            'events': float(store_match[4]) * multiplier.get(store_match[5]),
+            'used': float(store_match[0]) * store_units.get(store_match[1]),
+            'total': float(store_match[2]) * store_units.get(store_match[3]),
+            'events': float(store_match[4]) * store_units.get(store_match[5]),
             'percent': store_match[7],
             }
         for metric in store:

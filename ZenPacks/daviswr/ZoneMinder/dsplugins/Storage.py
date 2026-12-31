@@ -71,7 +71,7 @@ class Storage(PythonDataSourcePlugin):
                 url=base_url
                 )
 
-            if re.match(zmUtil.url_regex, base_url) is None:
+            if re.match(zmUtil.URL_REGEX, base_url) is None:
                 LOG.error('%s: %s is not a valid URL', config.id, base_url)
                 returnValue(None)
             else:
