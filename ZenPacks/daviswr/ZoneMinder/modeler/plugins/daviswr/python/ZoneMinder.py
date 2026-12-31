@@ -448,6 +448,13 @@ class ZoneMinder(PythonPlugin):
             store['id'] = self.prepId('zmStorage_{0}'.format(store_name))
             store['title'] = store_name
 
+            if not store.get('Enabled', True):
+                log.info(
+                    '%s: Skipping disabled storage %s',
+                    device.id,
+                    store_name
+                    )
+                continue
             if ignore_ids and store_id in ignore_ids:
                 log.info(
                     '%s: Skipping storage %s in zZoneMinderIgnoreStorageId',
