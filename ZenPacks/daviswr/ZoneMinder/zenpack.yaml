@@ -341,7 +341,6 @@ device_classes:
               load-1: GAUGE
               load-5: GAUGE
               load-15: GAUGE
-              devshm: GAUGE
               state: GAUGE
               events: GAUGE
               bandwidth: GAUGE
@@ -397,16 +396,6 @@ device_classes:
                 lineType: LINE
                 lineWidth: 1
                 colorindex: 2
-
-          ZM Daemon Shared Memory:
-            maxy: 100
-            units: percentage
-            graphpoints:
-              Used:
-                dpName: Daemon_devshm
-                lineType: AREA
-                stacked: TRUE
-                colorindex: 0
 
           ZM Daemon Database Connections:
             units: connections

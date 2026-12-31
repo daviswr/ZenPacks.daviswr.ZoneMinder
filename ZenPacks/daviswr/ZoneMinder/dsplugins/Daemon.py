@@ -114,9 +114,6 @@ class Daemon(PythonDataSourcePlugin):
                     cookies=cookies
                     )
 
-                # Scrape shared memory utilization from HTML
-                output['devshm'] = zmUtil.scrape_console_shm(response)
-
                 # Scrape DB connection counts from HTML
                 output['db'] = zmUtil.scrape_console_db(response)
 
@@ -195,7 +192,7 @@ class Daemon(PythonDataSourcePlugin):
 
             stats.update(output.get('db', dict()))
 
-            for metric in ['bandwidth', 'capturing', 'devshm']:
+            for metric in ['bandwidth', 'capturing']:
                 if metric in output:
                     stats[metric] = output[metric]
 
