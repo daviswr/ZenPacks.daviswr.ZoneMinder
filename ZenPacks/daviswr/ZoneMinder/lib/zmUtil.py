@@ -1,7 +1,7 @@
 """ A library of ZoneMinder-related functions """
 
 import re
-from urllib import quote
+from urllib import quote, urlencode
 
 URL_REGEX = r'^https?:\/\/\S+:?\d*\/?\S*\/$'
 
@@ -56,6 +56,16 @@ def generate_zm_url(hostname=None, port=443, path='/zm/', ssl=True, url=None):
             )
 
     return url
+
+
+def generate_login_url(api_url, username, password):
+    """ Returns ZoneMinder login URL from given parameters """
+    login_params = urlencode({
+        'user': username,
+        'pass': password,
+        'stateful': 1,
+        })
+    return '{0}host/login.json?{1}'.format(api_url, login_params)
 
 
 def scrape_console_bandwidth(html):

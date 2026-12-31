@@ -2,7 +2,6 @@
 
 import json
 import re
-from urllib import urlencode
 
 from twisted.internet.defer import inlineCallbacks, returnValue
 from twisted.web.client import getPage
@@ -65,12 +64,7 @@ class ZoneMinder(PythonPlugin):
 
         log.info('%s: using base ZoneMinder URL %s', device.id, base_url)
         api_url = '{0}api/'.format(base_url)
-        login_params = urlencode({
-            'user': username,
-            'pass': password,
-            'stateful': 1,
-            })
-        login_url = '{0}host/login.json?{1}'.format(api_url, login_params)
+        login_url = zmUtil.generate_login_url(api_url, username, password)
         # log.debug('%s: ZoneMinder URL:%s', device.id, login_url)
 
         cookies = dict()
