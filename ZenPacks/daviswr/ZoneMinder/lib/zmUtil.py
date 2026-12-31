@@ -36,11 +36,7 @@ def dissect_versions(versions):
         }
 
 
-def generate_zm_url(hostname=None,
-                    port=443,
-                    path='/zm/',
-                    ssl=True,
-                    url=None):
+def generate_zm_url(hostname=None, port=443, path='/zm/', ssl=True, url=None):
     """ Returns ZoneMinder base URL from given parameters """
     # If valid custom URL not provided, assemble one
     if hostname and (not url or not re.match(URL_REGEX, url)):
