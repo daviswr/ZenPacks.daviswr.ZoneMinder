@@ -358,6 +358,7 @@ class ZoneMinder(PythonPlugin):
                 'Port',
                 'Width',
                 'Height',
+                'Colors',
                 ]
 
             for key in integers:
@@ -365,10 +366,10 @@ class ZoneMinder(PythonPlugin):
                 monitor[key] = int(value) if value else 0
 
             color_map = {
-                '1': '8-bit grayscale',
-                '2': '24-bit color',
-                '3': '32-bit color',
-                '4': '32-bit color',
+                1: '8-bit grayscale',
+                2: '24-bit color',
+                3: '32-bit color',
+                4: '32-bit color',
                 }
 
             monitor['Color'] = color_map.get(
