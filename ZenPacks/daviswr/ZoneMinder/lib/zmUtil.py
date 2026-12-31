@@ -1,6 +1,7 @@
 """ A library of ZoneMinder-related functions """
 
 import re
+from urllib import quote
 
 url_regex = r'^https?:\/\/\S+:?\d*\/?\S*\/$'
 
@@ -53,7 +54,7 @@ def generate_zm_url(hostname=None,
         protocol = 'https' if ssl else 'http'
         url = '{0}://{1}{2}{3}'.format(
             protocol,
-            hostname,
+            quote(hostname),
             port_str,
             path
             )
