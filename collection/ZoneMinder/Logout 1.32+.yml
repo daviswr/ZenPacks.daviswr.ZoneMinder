@@ -1,0 +1,25 @@
+info:
+  name: Logout 1.32+
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: https://{{server}}/zm/api/host/logout.json
+  params:
+    - name: user
+      value: "{{username}}"
+      type: query
+      disabled: true
+    - name: pass
+      value: "{{password}}"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

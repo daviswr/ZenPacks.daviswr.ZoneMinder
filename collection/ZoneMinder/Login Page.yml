@@ -1,0 +1,39 @@
+info:
+  name: Login Page
+  type: http
+  seq: 19
+
+http:
+  method: GET
+  url: https://{{server}}/zm/index.php
+  params:
+    - name: action
+      value: login
+      type: query
+      disabled: true
+    - name: view
+      value: login
+      type: query
+      disabled: true
+    - name: username
+      value: "{{username}}"
+      type: query
+      disabled: true
+    - name: password
+      value: "{{password}}"
+      type: query
+      disabled: true
+    - name: stateful
+      value: "1"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: view=postlogin yields a much smaller response body than view=console

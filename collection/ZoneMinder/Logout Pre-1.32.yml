@@ -1,0 +1,36 @@
+info:
+  name: Logout Pre-1.32
+  type: http
+  seq: 21
+
+http:
+  method: POST
+  url: https://{{server}}/zm/index.php?action=logout
+  params:
+    - name: action
+      value: logout
+      type: query
+    - name: view
+      value: console
+      type: query
+      disabled: true
+    - name: postLoginQuery
+      value: ""
+      type: query
+      disabled: true
+    - name: username
+      value: "{{username}}"
+      type: query
+      disabled: true
+    - name: password
+      value: "{{password}}"
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

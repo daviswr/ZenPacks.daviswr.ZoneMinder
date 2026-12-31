@@ -1,0 +1,26 @@
+info:
+  name: Login 1.32+
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://{{server}}/zm/api/host/login.json?user={{username}}&pass={{password}}&stateful=1
+  params:
+    - name: user
+      value: "{{username}}"
+      type: query
+    - name: pass
+      value: "{{password}}"
+      type: query
+    - name: stateful
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

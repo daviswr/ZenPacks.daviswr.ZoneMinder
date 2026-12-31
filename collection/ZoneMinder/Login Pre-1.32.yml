@@ -1,0 +1,38 @@
+info:
+  name: Login Pre-1.32
+  type: http
+  seq: 20
+
+http:
+  method: POST
+  url: https://{{server}}/zm/index.php?action=login&view=login&username={{username}}&password={{password}}&stateful=1
+  params:
+    - name: action
+      value: login
+      type: query
+    - name: view
+      value: login
+      type: query
+    - name: username
+      value: "{{username}}"
+      type: query
+    - name: password
+      value: "{{password}}"
+      type: query
+    - name: stateful
+      value: "1"
+      type: query
+    - name: __csrf_magic
+      value: key:e32dcf301c7e5e42e7e400013e4e2d54458d55ae,1700691225
+      type: query
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
+
+docs: view=postlogin yields a much smaller response body than view=console
